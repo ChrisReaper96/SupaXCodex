@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  font-family: 'Space Grotesk', sans-serif;
+  color: #fff8ed;
+  background: #15120f;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: radial-gradient(ellipse at 50% 0%, #432419 0%, #211713 38%, #15120f 76%);
+}
+
+.page-shell {
+  display: grid;
+  min-height: 100vh;
+  align-content: center;
+  justify-items: center;
+  padding: 48px 24px;
+  text-align: center;
+}
+
+.eyebrow {
+  color: #ffb15c;
+  font: 500 12px 'DM Mono', monospace;
+  letter-spacing: .2em;
+}
+
+.eyebrow span { margin-right: 8px; }
+
+h1 {
+  margin: 22px 0 8px;
+  font-size: clamp(3.2rem, 10vw, 7rem);
+  line-height: .98;
+  letter-spacing: -.075em;
+}
+
+.intro {
+  margin: 18px 0 0;
+  color: #ffb15c;
+  font-size: clamp(1.1rem, 2.5vw, 1.45rem);
+  font-weight: 600;
+}
+
+.prompt {
+  margin: 12px 0 0;
+  color: #bdb0a5;
+  font-size: 1rem;
+}
