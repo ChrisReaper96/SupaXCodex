@@ -139,6 +139,37 @@ h1 {
 .sample-label { margin-top: 23px; color: #746d65; font-size: 9px; }
 .sample-pulse { width: 6px; height: 6px; margin: 0 8px 1px 0; background: #98d6b8; box-shadow: 0 0 10px #98d6b8; animation: pulse 2s ease-in-out infinite; }
 
+.leaderboard { width: min(100%, 880px); margin: 0 auto 36px; }
+.leaderboard-heading { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 17px; }
+.leaderboard-kicker { color: #d1a17d; font: 9px 'DM Mono', monospace; letter-spacing: .14em; }
+.leaderboard-heading h2 { margin: 7px 0 0; color: var(--paper); font-size: clamp(1.35rem, 2.7vw, 1.8rem); letter-spacing: -.045em; }
+.leaderboard-live { flex: 0 0 auto; display: flex; align-items: center; gap: 7px; padding-bottom: 3px; color: #aaa197; font: 10px 'DM Mono', monospace; }
+.leaderboard-live span { color: #ff8e74; }
+.leaderboard-live i { color: #635d56; font-style: normal; }
+.leaderboard-tabs { display: flex; gap: 6px; overflow-x: auto; border-bottom: 1px solid var(--line); }
+.leaderboard-tabs button { flex: 0 0 auto; padding: 10px 13px 11px; border: 0; border-bottom: 2px solid transparent; color: #847a70; background: transparent; cursor: pointer; font-size: 11px; transition: color .18s ease, border-color .18s ease; }
+.leaderboard-tabs button:hover, .leaderboard-tabs button.active { color: #ffc17d; }
+.leaderboard-tabs button.active { border-bottom-color: #ff8954; }
+.leaderboard-list { overflow: hidden; border: 1px solid var(--line); border-top: 0; border-radius: 0 0 12px 12px; background: rgba(26, 24, 22, .72); }
+.leaderboard-message { margin: 0; padding: 23px 18px; color: #968b80; font-size: 12px; text-align: center; }
+.leaderboard-row { width: 100%; min-height: 60px; display: grid; grid-template-columns: 38px minmax(0, 1fr) minmax(120px, auto) 70px 18px; align-items: center; gap: 12px; padding: 10px 16px; border: 0; border-bottom: 1px solid rgba(255, 248, 237, .07); color: inherit; background: transparent; cursor: pointer; text-align: left; transition: background .18s ease; }
+.leaderboard-entry:last-child > .leaderboard-row { border-bottom: 0; }
+.leaderboard-row:hover { background: rgba(255, 255, 255, .035); }
+.leaderboard-row.is-highlighted { animation: leaderboard-highlight 1.4s ease-out both; }
+.leaderboard-rank { color: #756b61; font: 10px 'DM Mono', monospace; }
+.leaderboard-site { min-width: 0; display: grid; gap: 4px; }
+.leaderboard-site strong { overflow: hidden; color: #eee2d4; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.leaderboard-site small { overflow: hidden; color: #82796f; font: 9px 'DM Mono', monospace; text-overflow: ellipsis; white-space: nowrap; }
+.leaderboard-badge { max-width: 170px; overflow: hidden; color: #ffc17d; font: 9px 'DM Mono', monospace; text-overflow: ellipsis; white-space: nowrap; }
+.leaderboard-score { color: #ffca72; font: 700 16px 'Space Grotesk', sans-serif; text-align: right; }
+.leaderboard-score small { margin-left: 3px; color: #746d65; font: 8px 'DM Mono', monospace; }
+.leaderboard-chevron { color: #746d65; font-size: 18px; text-align: right; }
+.leaderboard-detail { margin: 12px; padding: 20px 23px; animation: slide-in .32s ease both; }
+.leaderboard-detail .card-main { grid-template-columns: 160px 1fr; gap: 25px; }
+.leaderboard-detail .score-block { padding-right: 18px; }
+.leaderboard-detail .score-number { font-size: 4rem; }
+@keyframes leaderboard-highlight { 0% { background: rgba(255, 162, 91, .22); box-shadow: inset 3px 0 #ff995f; } 100% { background: transparent; box-shadow: inset 0 0 transparent; } }
+
 .loading-state { min-height: 20px; margin-top: 23px; display: flex; align-items: center; justify-content: center; gap: 10px; color: #d8b08b; font-size: 13px; }
 .loading-flame { display: inline-block; animation: bob 1s ease-in-out infinite; }
 .loading-copy { animation: fade-in .28s ease both; }
@@ -226,6 +257,20 @@ h1 {
   .roast-form button { min-height: 48px; padding: 0 12px; font-size: 12px; }
   .input-icon { padding-left: 7px; }
   .result-wrap { margin-top: 4px; }
+  .leaderboard { margin-bottom: 28px; }
+  .leaderboard-heading { align-items: start; flex-direction: column; gap: 10px; }
+  .leaderboard-live { padding: 0; }
+  .leaderboard-row { grid-template-columns: 26px minmax(0, 1fr) 60px 15px; grid-template-areas: "rank site score chevron" ". badge badge badge"; gap: 5px 9px; padding: 10px 12px; }
+  .leaderboard-rank { grid-area: rank; }
+  .leaderboard-site { grid-area: site; }
+  .leaderboard-badge { grid-area: badge; max-width: none; font-size: 8px; }
+  .leaderboard-score { grid-area: score; font-size: 14px; }
+  .leaderboard-chevron { grid-area: chevron; }
+  .leaderboard-detail { margin: 8px; padding: 16px; }
+  .leaderboard-detail .card-main { grid-template-columns: 1fr; gap: 16px; }
+  .leaderboard-detail .score-block { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 12px; padding: 0 0 12px; border: 0; border-bottom: 1px solid var(--line); }
+  .leaderboard-detail .score-number { grid-column: 1; grid-row: 2; margin-top: 3px; font-size: 3.4rem; }
+  .leaderboard-detail .score-track { grid-column: 2; grid-row: 2; width: 100%; margin: 0; }
   .roast-card { padding: 20px 19px 23px; border-radius: 14px; }
   .card-topline { gap: 10px; padding-bottom: 17px; }
   .site-mark { width: 34px; height: 34px; }
@@ -247,6 +292,7 @@ h1 {
   .roast-form button { padding: 0 9px; font-size: 11px; }
   .input-icon { display: none; }
   .badge { max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .leaderboard-tabs button { padding-inline: 9px; font-size: 10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

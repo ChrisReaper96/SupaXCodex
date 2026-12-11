@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { supabase } from './lib/supabase'
 import { cannedRoasts } from './data/cannedRoasts'
+import LiveLeaderboard from './components/LiveLeaderboard'
 
 type Roast = {
   id?: string
@@ -203,6 +204,8 @@ function App() {
           <div className="sample-label"><span className="sample-pulse" /> {roast ? 'YOUR VERDICT IS IN' : 'THE ROOM IS WARMING UP'}</div>
         )}
       </section>
+
+      <LiveLeaderboard />
 
       {!loading && (
         <section className="result-wrap" aria-label={roast ? 'Your roast result' : 'Example roast'}>
