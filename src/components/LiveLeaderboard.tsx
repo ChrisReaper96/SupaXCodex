@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { supabase } from '../lib/supabase'
+import CopyRoastButton from './CopyRoastButton'
 
 type LeaderboardTab = 'survivors' | 'shame' | 'recent'
 
@@ -202,6 +203,7 @@ function LiveLeaderboard() {
                       {fixes.length > 0 && <div className="fixes"><strong>QUICK FIXES</strong><ul>{fixes.map((fix) => <li key={fix}>{fix}</li>)}</ul></div>}
                     </div>
                   </div>
+                  <CopyRoastButton score={row.score} badge={row.badge} url={row.url} />
                 </article>
               )}
             </div>

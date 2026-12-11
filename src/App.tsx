@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { supabase } from './lib/supabase'
 import { cannedRoasts } from './data/cannedRoasts'
 import LiveLeaderboard from './components/LiveLeaderboard'
+import CopyRoastButton from './components/CopyRoastButton'
 
 type Roast = {
   id?: string
@@ -220,7 +221,7 @@ function App() {
             </div>
 
             <div className="card-main">
-              <div className={`score-block ${visibleRoast.score < 50 ? 'score-low' : ''}`}>
+              <div className={`score-block ${visibleRoast.score >= 80 ? 'score-high' : visibleRoast.score >= 50 ? 'score-mid' : 'score-low'}`}>
                 <span className="score-caption">ROOM SCORE</span>
                 <div className="score-number">{roast ? displayScore : visibleRoast.score}<span>/100</span></div>
                 <div className="score-track"><i style={{ width: `${roast ? displayScore : visibleRoast.score}%` }} /></div>
@@ -235,6 +236,7 @@ function App() {
                 </div>
               </div>
             </div>
+            <CopyRoastButton score={visibleRoast.score} badge={visibleRoast.badge} url={visibleRoast.url} />
             {!roast && <div className="sample-watermark">EXAMPLE ROAST</div>}
           </article>
           {roast && <button className="another-button" onClick={reset}>← Roast another project</button>}
