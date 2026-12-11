@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="10%" r="78%">
+      <stop offset="0" stop-color="#743b25" stop-opacity=".66"/>
+      <stop offset="1" stop-color="#11100f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="flame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd27c"/>
+      <stop offset=".52" stop-color="#ff8954"/>
+      <stop offset="1" stop-color="#e44736"/>
+    </linearGradient>
+    <linearGradient id="inner" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff0b2"/>
+      <stop offset="1" stop-color="#ffae5d"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#11100f"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <rect x="38" y="38" width="1124" height="554" rx="28" fill="none" stroke="#4b392d" stroke-width="2"/>
+  <circle cx="600" cy="202" r="92" fill="#ff8050" opacity=".07"/>
+  <path d="M600 112c-18 36-57 59-57 105 0 36 24 62 57 62s57-26 57-62c0-26-13-48-34-73 1 27-11 44-21 51 4-28 2-55-2-83Z" fill="url(#flame)"/>
+  <path d="M600 194c-9 17-23 29-23 48 0 15 10 27 23 27s23-12 23-27c0-12-7-23-15-33-1 13-5 20-9 23 2-14 2-26 1-38Z" fill="url(#inner)"/>
+  <text x="600" y="374" fill="#fff8ed" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="94" font-weight="700" letter-spacing="-5">Roast the Room</text>
+  <text x="600" y="431" fill="#d4c5b5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24">Drop your Builder Day URL. Get roasted in front of the room.</text>
+  <rect x="432" y="493" width="336" height="42" rx="21" fill="#211a16" stroke="#765038"/>
+  <circle cx="466" cy="514" r="5" fill="#ff8954"/>
+  <text x="600" y="520" fill="#ffbf80" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" letter-spacing="2">BUILDER DAY SF  ·  LIVE ROASTS</text>
+</svg>

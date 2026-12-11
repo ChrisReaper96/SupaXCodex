@@ -237,7 +237,10 @@ function App() {
         </section>
       )}
 
-      <footer className="footer"><span>BUILT FOR THE DEMO FLOOR</span><span>GOOD SPORT. GREAT SHIP.</span></footer>
+      <footer className="footer">
+        <a href="https://www.linkedin.com/in/christodoulos-karapatakis-38111a29b" target="_blank" rel="noreferrer">Built by Christodoulos at Supabase Builder Day SF</a>
+        <a href="https://github.com/ChrisReaper96/SupaXCodexHack" target="_blank" rel="noreferrer">GitHub repo</a>
+      </footer>
     </main>
   )
 }
