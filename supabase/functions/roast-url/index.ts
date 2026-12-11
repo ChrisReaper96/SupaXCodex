@@ -10,10 +10,20 @@ const corsHeaders: Record<string, string> = {
 };
 
 const PAGE_FETCH_TIMEOUT_MS = 5_000;
-const OPENAI_TIMEOUT_MS = 15_000;
+const OPENAI_TIMEOUT_MS = 8_000;
 const MAX_HTML_BYTES = 1_000_000;
 const MAX_REDIRECTS = 5;
 const CACHE_WINDOW_MS = 10 * 60 * 1_000;
+const cannedRoasts = [
+  "When life gave you a 90-minute timer, you made a glorified landing page with no backend.",
+  "You nailed the 'fake it' part with those stock testimonials; let us know when 'make it' ships.",
+  "Move fast and break things — you broke the mobile CSS and my will to click Sign Up.",
+  "If your prompt doesn't succeed, wrap it in dark mode and call it an AI agent.",
+  "The road to your MVP is still under construction — half these buttons lead to #.",
+  "You took 'less is more' so literally your product is one input box and a prayer.",
+  "Don't take your V1 too seriously — neither will the judges.",
+  "Your idea might be on the right track, but your loading spinner has been sitting there since 6 PM.",
+];
 
 type PageContent = {
   ok: boolean;
@@ -322,42 +332,18 @@ async function fetchProjectPage(target: Target): Promise<PageContent> {
   }
 }
 
-function fallbackRoast(target: Target, page: PageContent): RoastContent {
-  if (page.ok) {
-    const score = 58;
-    return {
-      site_title: page.title || target.domain,
-      vc_translation: null,
-      roast:
-        `The page loads, which already puts it ahead of half the demos held together with a Vercel prayer. ${target.domain} has a pulse, but the first click still needs a clearer reason to exist. Right now the product pitch is giving “MVP means Most Vague Product.”`,
-      score,
-      badge: badgeForScore(score),
-      fixes: [
-        "Put the core action and payoff above the fold.",
-        "Replace generic copy with one concrete user outcome.",
-      ],
-    };
-  }
-
-  const statusLine = page.status === null
-    ? page.issue === "timeout"
-      ? "a timeout"
-      : "no public HTTP status"
-    : `HTTP ${page.status}`;
-  const roast = page.issue === "empty_response"
-    ? `The server returned ${statusLine} and still gave us less content than an empty README. ${target.path} is currently a very committed loading state. Even the page source showed up to the demo with no slides.`
-    : `We tried ${target.domain}, and it answered with ${statusLine} like the deploy was still waiting for approval. ${target.path} is giving “launch day without a staging check.” Even the loading spinner asked for a demo link.`;
-
-  const score = 29;
+function cannedFallback(target: Target, page: PageContent): RoastContent {
+  const score = 40 + Math.floor(Math.random() * 31);
+  const roast = cannedRoasts[Math.floor(Math.random() * cannedRoasts.length)];
   return {
-    site_title: target.domain,
+    site_title: page.title || target.domain,
     vc_translation: null,
     roast,
     score,
     badge: badgeForScore(score),
     fixes: [
-      "Check the deploy, DNS, and public access settings.",
-      "Add a fast static fallback with one clear product sentence.",
+      "Make the primary action work from the first screen.",
+      "Ship one complete user flow before polishing the pitch.",
     ],
   };
 }
@@ -366,18 +352,15 @@ function boundedString(value: unknown, maxLength: number): string {
   return typeof value === "string" ? value.trim().slice(0, maxLength) : "";
 }
 
-function parseRoast(value: unknown, target: Target, page: PageContent): RoastContent {
-  const fallback = fallbackRoast(target, page);
-  if (typeof value !== "object" || value === null) return fallback;
+function parseRoast(value: unknown, target: Target, page: PageContent): RoastContent | null {
+  if (typeof value !== "object" || value === null) return null;
   const candidate = value as Record<string, unknown>;
   const score = typeof candidate.score === "number" ? candidate.score : Number.NaN;
   const fixes = Array.isArray(candidate.fixes)
     ? candidate.fixes.map((item) => boundedString(item, 180)).filter(Boolean).slice(0, 2)
     : [];
-  if (!boundedString(candidate.roast, 1_000)) return fallback;
-  const normalizedScore = Number.isFinite(score)
-    ? Math.min(100, Math.max(1, Math.round(score)))
-    : fallback.score;
+  if (!boundedString(candidate.roast, 1_000) || !Number.isFinite(score) || fixes.length !== 2) return null;
+  const normalizedScore = Math.min(100, Math.max(1, Math.round(score)));
   const translation = boundedString(candidate.vc_translation, 220).replace(/\s+/g, " ");
   return {
     site_title: boundedString(candidate.site_title, 180) || page.title || target.domain,
@@ -385,17 +368,19 @@ function parseRoast(value: unknown, target: Target, page: PageContent): RoastCon
     roast: boundedString(candidate.roast, 1_000),
     score: normalizedScore,
     badge: badgeForScore(normalizedScore),
-    fixes: fixes.length === 2 ? fixes : fallback.fixes,
+    fixes,
   };
 }
+
+type RoastGeneration = { content: RoastContent; persist: boolean };
 
 async function generateRoast(
   target: Target,
   page: PageContent,
   apiKey: string | undefined,
-): Promise<RoastContent> {
-  const fallback = fallbackRoast(target, page);
-  if (!apiKey) return fallback;
+): Promise<RoastGeneration> {
+  const fallback = (): RoastGeneration => ({ content: cannedFallback(target, page), persist: false });
+  if (!apiKey) return fallback();
 
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), OPENAI_TIMEOUT_MS);
@@ -441,17 +426,18 @@ async function generateRoast(
       }),
     });
 
-    if (!response.ok) return fallback;
+    if (!response.ok) return fallback();
     const payload = await response.json();
     const content = payload?.choices?.[0]?.message?.content;
-    if (typeof content !== "string") return fallback;
+    if (typeof content !== "string") return fallback();
     try {
-      return parseRoast(JSON.parse(content), target, page);
+      const parsed = parseRoast(JSON.parse(content), target, page);
+      return parsed ? { content: parsed, persist: true } : fallback();
     } catch {
-      return fallback;
+      return fallback();
     }
   } catch {
-    return fallback;
+    return fallback();
   } finally {
     clearTimeout(timeout);
   }
@@ -512,7 +498,11 @@ async function handleRequest(request: Request): Promise<Response> {
     if (cached) return jsonResponse(cached);
 
     const page = await fetchProjectPage(target);
-    const content = await generateRoast(target, page, Deno.env.get("OPENAI_API_KEY"));
+    const generated = await generateRoast(target, page, Deno.env.get("OPENAI_API_KEY"));
+    if (!generated.persist) {
+      return jsonResponse({ ...generated.content, url: target.url });
+    }
+    const content = generated.content;
     const { data: saved, error: insertError } = await service
       .from("roasts")
       .insert({

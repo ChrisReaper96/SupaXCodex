@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { supabase } from './lib/supabase'
+import { cannedRoasts } from './data/cannedRoasts'
 
 type Roast = {
   id?: string
@@ -16,19 +17,19 @@ const samples: Roast[] = [
   {
     site_title: 'Another AI Todo App', url: 'another-ai-todo.app', score: 42,
     badge: 'Wrapper in a Trench Coat',
-    roast: 'The AI made a todo list for your todo list, then asked for a seed round. The gradient is doing more work than the product. At least the checkbox has a clear roadmap.',
+    roast: cannedRoasts[0],
     fixes: ['Show one task AI completes end to end.', 'Trade the pitch deck copy for a real user result.'],
   },
   {
     site_title: 'Crypto for Local Coffee', url: 'beans-on-chain.xyz', score: 76,
     badge: 'YC Interview Bait',
-    roast: 'You put loyalty points on a blockchain, because a punch card apparently needed consensus. The coffee shop flow is weirdly smooth. Now convince one barista before decentralizing the oat milk.',
+    roast: cannedRoasts[1],
     fixes: ['Lead with the cafe owner’s savings.', 'Make wallet setup optional for first-time customers.'],
   },
   {
     site_title: 'MeetCute for Founders', url: 'pitch-perfect.social', score: 91,
     badge: 'Actually Ships',
-    roast: 'Finally, a matching algorithm for people who say “we should grab coffee” and mean “I need distribution.” The landing page gets to the point faster than a partner meeting. This one might actually leave the group chat.',
+    roast: cannedRoasts[2],
     fixes: ['Add a sample match so the value clicks instantly.', 'Let users book the intro without leaving the page.'],
   },
 ]
@@ -88,7 +89,7 @@ function App() {
 
   useEffect(() => {
     if (roast || loading) return
-    const timer = window.setInterval(() => setSampleIndex((current) => (current + 1) % samples.length), 5_200)
+    const timer = window.setInterval(() => setSampleIndex((current) => (current + 1) % samples.length), 4_000)
     return () => window.clearInterval(timer)
   }, [roast, loading])
 
